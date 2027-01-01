@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Rock Paper Scissors – can the AI guess your move early?</title>
+<style>
+  :root { --bg:#16161a; --card:#202026; --fg:#ececf0; --mut:#a8a8b4; --acc:#00c8ff; }
+  * { box-sizing:border-box; } [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 -apple-system,system-ui,sans-serif; }
+  main { max-width:760px; margin:auto; padding:max(16px,env(safe-area-inset-top)) 16px 32px; display:grid; gap:14px; }
+  h1 { font-size:24px; line-height:1.2; margin:0; } p,ol { margin:0; } ol { padding-left:22px; }
+  .card { background:var(--card); border-radius:14px; padding:16px; display:grid; gap:12px; } .mut { color:var(--mut); font-size:14px; }
+  input[type=text] { background:#2c2c35; color:var(--fg); border:1px solid #4a4a56; border-radius:10px; padding:12px; font-size:16px; width:100%; }
+  label.ck { display:flex; gap:10px; align-items:flex-start; } label.ck input { width:20px; height:20px; margin-top:2px; flex:none; }
+  button { background:#34343f; color:var(--fg); border:0; border-radius:10px; padding:13px 16px; font-size:16px; } button.primary { background:var(--acc); color:#001018; font-weight:700; } button:disabled { opacity:.45; }
+  .stage { position:relative; background:#000; border-radius:14px; overflow:hidden; } .stage video { display:block; width:100%; max-height:62vh; object-fit:contain; } .stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .mirror { transform:scaleX(-1); }
+  #target { font-size:30px; font-weight:800; line-height:1.15; } #hint { min-height:24px; }
+  .dots { display:flex; gap:10px; } .dots i { width:22px; height:22px; border-radius:50%; border:2px solid var(--acc); } .dots i.on { background:var(--acc); }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; } #msg { color:#ffb454; } a { color:var(--acc); }
+</style>
+</head>
+<body><main>
+  <section id="intro" class="card">
+    <h1>Can the AI guess your move early?</h1>
+    <p>Play 15 quick rounds of rock paper scissors in front of your camera. It takes about 3 minutes and helps our college project learn from more hands.</p>
+    <ol><li>Prop your phone up, or use a laptop, so your hand and wrist are in view.</li><li>Make a fist and pump it 3 times.</li><li>On the next pump down, throw the move shown on screen. Hold it for a second.</li></ol>
+    <input id="name" type="text" maxlength="20" autocomplete="off" placeholder="Nickname (optional)" aria-label="Nickname (optional)">
+    <p class="mut">Your video stays on your device and is never uploaded. We save the positions of 21 points on your hand, the move you were asked to throw, the AI's guess, your nickname and the type of device. We use them only to test and train this project. To have yours deleted, send the code shown at the end to the person who shared this link.</p>
+    <label class="ck"><input type="checkbox" id="ok"><span>I agree to share this hand movement data.</span></label>
+    <button class="primary" id="start" disabled>Start camera</button><div id="msg" role="status"></div>
+    <p class="mut"><a href="/play">Just want to try it? Play without saving anything</a></p>
+  </section>
+  <section id="game" hidden style="display:grid;gap:12px">
+    <div class="card"><div class="top"><span class="mut" id="prog"></span><div class="dots" id="dots"><i></i><i></i><i></i></div></div><div id="target"></div><div id="hint" role="status"></div></div>
+    <div class="stage"><video id="video" class="mirror" playsinline muted autoplay></video><canvas id="overlay" class="mirror"></canvas></div>
+    <button id="undo" disabled>I threw the wrong move, redo that round</button>
+  </section>
+  <section id="done" class="card" hidden><h1 id="score"></h1><p id="thanks"></p><p class="mut">Your code: <b id="code"></b></p><button class="primary" id="again">Play 15 more</button></section>
+</main><script type="module" src="collect.js"></script></body>
+</html>

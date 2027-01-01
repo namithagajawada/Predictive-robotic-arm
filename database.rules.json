@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rounds": {
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && $id.matches(/^[0-9a-f]{24}$/)",
+        ".validate": "newData.hasChildren(['session', 'label', 'at', 'data'])",
+        "session": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}$/)" },
+        "label": { ".validate": "newData.val() === 'ROCK' || newData.val() === 'PAPER' || newData.val() === 'SCISSORS'" },
+        "at": { ".validate": "newData.val() === now" },
+        "data": { ".validate": "newData.isString() && newData.val().length > 100 && newData.val().length < 900000" },
+        "$other": { ".validate": false }
+      }
+    },
+    "discards": {
+      "$id": { ".write": "!data.exists() && newData.exists() && $id.matches(/^[0-9a-f]{24}$/)", ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}$/)" }
+    }
+  }
+}
