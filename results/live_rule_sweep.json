@@ -1,0 +1,171 @@
+[
+ {
+  "name": "current-ish (thr .8 hold 3, Rock .9, ~300ms margin)",
+  "correct": 30,
+  "wrong": 4,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   966.6666666666666,
+   633.3333333333334,
+   383.3333333333333
+  ]
+ },
+ {
+  "name": "thr 0.8 hold 3 | Rock margin 100 thr .8 hold 3",
+  "correct": 30,
+  "wrong": 4,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   766.6666666666666,
+   633.3333333333334,
+   383.3333333333333
+  ]
+ },
+ {
+  "name": "thr 0.8 hold 3 | Rock margin 200 thr .8 hold 3",
+  "correct": 30,
+  "wrong": 4,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   866.6666666666666,
+   633.3333333333334,
+   383.3333333333333
+  ]
+ },
+ {
+  "name": "thr 0.8 hold 3 | Rock margin 300 thr .8 hold 3",
+  "correct": 30,
+  "wrong": 4,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   966.6666666666666,
+   633.3333333333334,
+   383.3333333333333
+  ]
+ },
+ {
+  "name": "thr 0.7 hold 3 | Rock margin 100 thr .8 hold 3",
+  "correct": 28,
+  "wrong": 6,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   766.6666666666666,
+   625.0,
+   316.6666666666667
+  ]
+ },
+ {
+  "name": "thr 0.7 hold 3 | Rock margin 200 thr .8 hold 3",
+  "correct": 28,
+  "wrong": 6,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   866.6666666666666,
+   625.0,
+   316.6666666666667
+  ]
+ },
+ {
+  "name": "thr 0.7 hold 3 | Rock margin 300 thr .8 hold 3",
+  "correct": 28,
+  "wrong": 6,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   966.6666666666666,
+   625.0,
+   316.6666666666667
+  ]
+ },
+ {
+  "name": "thr 0.7 hold 2 | Rock margin 100 thr .8 hold 3",
+  "correct": 28,
+  "wrong": 6,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   766.6666666666666,
+   608.3333333333333,
+   300.0
+  ]
+ },
+ {
+  "name": "thr 0.7 hold 2 | Rock margin 200 thr .8 hold 3",
+  "correct": 28,
+  "wrong": 6,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   866.6666666666666,
+   608.3333333333333,
+   300.0
+  ]
+ },
+ {
+  "name": "thr 0.7 hold 2 | Rock margin 300 thr .8 hold 3",
+  "correct": 28,
+  "wrong": 6,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   966.6666666666666,
+   608.3333333333333,
+   300.0
+  ]
+ },
+ {
+  "name": "thr 0.6 hold 2 | Rock margin 100 thr .8 hold 3",
+  "correct": 26,
+  "wrong": 8,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   766.6666666666666,
+   575.0,
+   150.0
+  ]
+ },
+ {
+  "name": "thr 0.6 hold 2 | Rock margin 200 thr .8 hold 3",
+  "correct": 26,
+  "wrong": 8,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   866.6666666666666,
+   575.0,
+   150.0
+  ]
+ },
+ {
+  "name": "thr 0.6 hold 2 | Rock margin 300 thr .8 hold 3",
+  "correct": 26,
+  "wrong": 8,
+  "none": 0,
+  "false_rock": 1,
+  "n_ps": 20,
+  "med": [
+   966.6666666666666,
+   575.0,
+   150.0
+  ]
+ }
+]

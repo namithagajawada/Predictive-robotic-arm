@@ -27,3 +27,14 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+web/.certs/
+data/friends/
+.firebase/
+firebase-debug.log
+# Face screenshots and videos: never publish
+captures/
+usable/
+*.mp4
+*.mov
+# Large, can be rebuilt with scripts/augment_landmarks.py
+data/augmented/

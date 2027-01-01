@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Hand + Training Replay</title>
+<style>
+  :root { --bg:#14141a; --card:#1f1f27; --fg:#ececf0; --mut:#9a9aa8; --rock:#e8823c; --paper:#78c85a; --sci:#c86ea0; --acc:#00c8ff; }
+  * { box-sizing:border-box } html,body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.35 -apple-system,system-ui,sans-serif }
+  .app { display:grid; gap:12px; padding:12px; grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr); max-width:1500px; margin:auto }
+  @media (max-width:900px) { .app { grid-template-columns:1fr } }
+  .card { background:var(--card); border-radius:14px; padding:12px 14px } h1 { margin:0 0 2px; font-size:17px } h2 { margin:0 0 6px; font-size:13px; color:var(--mut); font-weight:600; letter-spacing:.06em; text-transform:uppercase }
+  #stage { position:relative; width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#0b0b10 } #stage canvas { display:block; width:100%; height:100% }
+  .hud { position:absolute; left:10px; top:8px; right:10px; pointer-events:none; text-shadow:0 1px 6px #000 } .hud b { font-size:20px } .hud .s { color:#c8c8d4; font-size:12px }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px } button,select { background:#2d2d38; color:var(--fg); border:0; border-radius:9px; padding:9px 12px; font-size:14px } button.p { background:var(--acc); color:#001018; font-weight:700 }
+  input[type=range] { flex:1; min-width:140px; accent-color:var(--acc) } canvas.ch { width:100%; background:#17171d; border-radius:10px; display:block }
+  .mut { color:var(--mut); font-size:12px } .tag { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; font-weight:700; color:#10101a }
+  #cm { border-collapse:collapse; font-size:12px; margin-top:6px } #cm td,#cm th { padding:3px 8px; text-align:center } #cm td { background:#262631; border-radius:4px }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head><body>
+<div class="app">
+  <div class="card">
+    <h1>3D hand replay</h1><div class="mut" id="srcNote">drag to rotate · scroll/pinch to zoom</div>
+    <div id="stage"><div class="hud"><b id="hudPhase">—</b><div class="s" id="hudInfo"></div></div></div>
+    <div class="row"><select id="round" style="flex:1;min-width:200px"></select><button class="p" id="play">▶ Play</button>
+      <select id="speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select></div>
+    <div class="row"><input type="range" id="time" min="0" max="1000" value="0"><span class="mut" id="timeTxt">0.00 s</span></div>
+    <div class="mut" style="margin-top:6px">Green line = wrist path (the 3 shakes, then the throw). Marker colours: <span style="color:#00c8ff">■ throw start</span> · <span style="color:#ffd84d">■ model commit</span></div>
+  </div>
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="card"><h2>What the model thinks (this round)</h2><canvas class="ch" id="probCh" width="640" height="220"></canvas><div class="mut" id="probNote"></div></div>
+    <div class="card"><h2>Training replay</h2>
+      <div class="row" style="margin-top:0"><button class="p" id="train">▶ Replay training</button><input type="range" id="epoch" min="0" max="30" value="30"><b id="epochTxt">epoch 30</b></div>
+      <canvas class="ch" id="lossCh" width="640" height="170" style="margin-top:8px"></canvas>
+      <div class="mut" id="epochNote" style="margin-top:6px"></div><table id="cm"></table></div>
+  </div>
+</div>
+<script type="module" src="viz.js"></script>
+</body></html>

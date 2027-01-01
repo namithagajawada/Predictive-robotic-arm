@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rock Paper Scissors – Early Prediction</title>
+<style>
+  :root { --bg:#16161a; --card:#202026; --fg:#ececf0; --mut:#9a9aa6; --rock:#e8823c; --paper:#78c85a; --sci:#c86ea0; --acc:#00c8ff; }
+  * { box-sizing:border-box; } html,body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.35 -apple-system,system-ui,sans-serif; }
+  .app { display:grid; gap:12px; padding:max(12px,env(safe-area-inset-top)) 14px 14px; grid-template-columns:1fr; max-width:1100px; margin:auto; }
+  @media (min-aspect-ratio:1/1) { .app { grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr); } }
+  h1 { font-size:17px; margin:0; } .sub { color:var(--mut); font-size:12px; }
+  .stage { position:relative; background:#000; border-radius:14px; overflow:hidden; aspect-ratio:16/9; }
+  .stage video,.stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .mirror { transform:scaleX(-1); }
+  .banner { position:absolute; left:0; right:0; top:10px; text-align:center; font-weight:700; font-size:22px; text-shadow:0 2px 8px #000; pointer-events:none; }
+  .card { background:var(--card); border-radius:14px; padding:12px 14px; }
+  .bar { height:12px; background:#35353d; border-radius:6px; overflow:hidden; } .bar>i { display:block; height:100%; width:0; transition:width .05s; }
+  .row { display:flex; justify-content:space-between; font-size:13px; margin:8px 0 3px; }
+  .big { font-size:32px; font-weight:800; line-height:1.1; } .lbl { color:var(--mut); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .dots { display:flex; gap:10px; margin:6px 0; } .dots i { width:22px; height:22px; border-radius:50%; border:2px solid var(--acc); } .dots i.on { background:var(--acc); }
+  button,select { background:#2c2c35; color:var(--fg); border:0; border-radius:10px; padding:11px 14px; font-size:15px; } button.primary { background:var(--acc); color:#001018; font-weight:700; }
+  .ctl { display:flex; flex-wrap:wrap; gap:8px; } #cap { width:100%; border-radius:10px; background:#000; aspect-ratio:16/9; margin-top:8px; }
+  #log { font-size:12px; color:var(--mut); max-height:110px; overflow:auto; } #msg { color:#ffb454; font-size:13px; min-height:18px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div>
+    <div class="stage"><video id="video" playsinline muted autoplay class="mirror"></video><canvas id="overlay" class="mirror"></canvas><div class="banner" id="banner">Tap Start</div></div>
+    <div class="card" style="margin-top:12px">
+      <div class="ctl">
+        <button class="primary" id="start">Start camera</button><button id="flip" disabled>Flip camera</button><button id="newround" disabled>New round</button>
+        <select id="rec" title="Record rounds as training data"><option value="">Record: off</option><option>ROCK</option><option>PAPER</option><option>SCISSORS</option></select>
+        <button id="dl" disabled>Download rounds</button>
+      </div>
+      <div id="msg"></div><div class="sub" id="stats"></div>
+    </div>
+  </div>
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="card"><h1>Early prediction</h1><div class="sub">Shake your fist 3×, then throw on the downstroke.</div>
+      <div id="bars"></div><div class="dots" id="dots"></div>
+    </div>
+    <div class="card"><div class="lbl">Committed</div><div class="big" id="commit">—</div><div class="sub" id="commitInfo">waiting…</div>
+      <div class="lbl" style="margin-top:10px">Robot plays</div><div class="big" id="robot">—</div>
+      <div class="row"><span id="armTxt">arm idle</span><span id="armCnt"></span></div><div class="bar"><i id="arm"></i></div>
+      <canvas id="cap" width="480" height="270"></canvas><div class="sub" id="capInfo">frame captured at prediction appears here</div>
+    </div>
+    <div class="card"><div class="lbl">Rounds</div><div id="log"></div></div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

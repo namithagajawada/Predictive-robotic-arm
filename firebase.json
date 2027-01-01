@@ -1,0 +1,13 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": "build/site",
+    "predeploy": ["sh scripts/build_site.sh"],
+    "cleanUrls": true,
+    "headers": [
+      { "source": "**", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/vendor/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+      { "source": "/hand_landmarker.task", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    ]
+  }
+}

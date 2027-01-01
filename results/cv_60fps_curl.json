@@ -1,0 +1,289 @@
+{
+ "baseline": {
+  "frac": {
+   "0.1": 0.3103448275862069,
+   "0.2": 0.3448275862068966,
+   "0.3": 0.5172413793103449,
+   "0.4": 0.6551724137931034,
+   "0.5": 0.7931034482758621,
+   "0.6": 0.8620689655172413,
+   "0.7": 0.8620689655172413,
+   "0.8": 0.8620689655172413,
+   "0.9": 0.8620689655172413,
+   "1.0": 0.8620689655172413
+  },
+  "ms": {
+   "100": 0.3448275862068966,
+   "200": 0.41379310344827586,
+   "300": 0.3793103448275862,
+   "400": 0.3793103448275862,
+   "500": 0.4482758620689655,
+   "750": 0.5862068965517241,
+   "1000": 0.6551724137931034
+  }
+ },
+ "gru": {
+  "frac": {
+   "0.1": 0.41379310344827586,
+   "0.2": 0.4827586206896552,
+   "0.3": 0.5862068965517241,
+   "0.4": 0.6896551724137931,
+   "0.5": 0.896551724137931,
+   "0.6": 0.9310344827586207,
+   "0.7": 0.9310344827586207,
+   "0.8": 0.9310344827586207,
+   "0.9": 0.9310344827586207,
+   "1.0": 0.9310344827586207
+  },
+  "ms": {
+   "100": 0.3103448275862069,
+   "200": 0.4827586206896552,
+   "300": 0.5517241379310345,
+   "400": 0.5172413793103449,
+   "500": 0.5862068965517241,
+   "750": 0.6896551724137931,
+   "1000": 0.7586206896551724
+  }
+ },
+ "commit": {
+  "n": 29,
+  "committed": 23,
+  "correct": 21,
+  "mean_ms": 693.4782608695652,
+  "mean_frac": 0.31412208799433994,
+  "detail": [
+   {
+    "clip": "Paper_1_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 1000.0,
+    "frac": 0.4444444444444444
+   },
+   {
+    "clip": "Paper_3_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 1966.6666666666667,
+    "frac": 0.592964824120603
+   },
+   {
+    "clip": "Paper_mov",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 316.6666666666667,
+    "frac": 0.3064516129032258
+   },
+   {
+    "clip": "Rock_mov",
+    "y": 0,
+    "committed": false,
+    "correct": false,
+    "ms": null,
+    "frac": null
+   },
+   {
+    "clip": "Scissors_8_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 466.6666666666667,
+    "frac": 0.24778761061946902
+   },
+   {
+    "clip": "Scissors_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 766.6666666666666,
+    "frac": 0.46464646464646464
+   },
+   {
+    "clip": "Paper_6_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 133.33333333333334,
+    "frac": 0.08421052631578947
+   },
+   {
+    "clip": "Paper_8_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": false,
+    "ms": 850.0,
+    "frac": 0.3617021276595745
+   },
+   {
+    "clip": "Rock_mp4",
+    "y": 0,
+    "committed": false,
+    "correct": false,
+    "ms": null,
+    "frac": null
+   },
+   {
+    "clip": "Scissors_3_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 766.6666666666666,
+    "frac": 0.35384615384615387
+   },
+   {
+    "clip": "Scissors_4_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 1100.0,
+    "frac": 0.4583333333333333
+   },
+   {
+    "clip": "Scissors_5_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 233.33333333333334,
+    "frac": 0.11666666666666667
+   },
+   {
+    "clip": "Paper_7_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 1016.6666666666666,
+    "frac": 0.391025641025641
+   },
+   {
+    "clip": "Paper_9_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 233.33333333333334,
+    "frac": 0.2222222222222222
+   },
+   {
+    "clip": "Rock_4_mp4",
+    "y": 0,
+    "committed": true,
+    "correct": false,
+    "ms": 350.0,
+    "frac": 0.14383561643835616
+   },
+   {
+    "clip": "Rock_5_mp4",
+    "y": 0,
+    "committed": false,
+    "correct": false,
+    "ms": null,
+    "frac": null
+   },
+   {
+    "clip": "Scissors_2_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 950.0,
+    "frac": 0.4014084507042254
+   },
+   {
+    "clip": "Scissors_6_mp4",
+    "y": 2,
+    "committed": false,
+    "correct": false,
+    "ms": null,
+    "frac": null
+   },
+   {
+    "clip": "Paper_2_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 1083.3333333333333,
+    "frac": 0.3987730061349693
+   },
+   {
+    "clip": "Paper_5_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 550.0,
+    "frac": 0.28205128205128205
+   },
+   {
+    "clip": "Rock_2_mp4",
+    "y": 0,
+    "committed": false,
+    "correct": false,
+    "ms": null,
+    "frac": null
+   },
+   {
+    "clip": "Rock_3_mp4",
+    "y": 0,
+    "committed": true,
+    "correct": true,
+    "ms": 1033.3333333333333,
+    "frac": 0.43356643356643354
+   },
+   {
+    "clip": "Scissors_7_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 150.0,
+    "frac": 0.08653846153846154
+   },
+   {
+    "clip": "Scissors_mov",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 233.33333333333334,
+    "frac": 0.20588235294117646
+   },
+   {
+    "clip": "Paper_4_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 1050.0,
+    "frac": 0.4144736842105263
+   },
+   {
+    "clip": "Paper_mp4",
+    "y": 1,
+    "committed": true,
+    "correct": true,
+    "ms": 633.3333333333334,
+    "frac": 0.3584905660377358
+   },
+   {
+    "clip": "Rock_1_mp4",
+    "y": 0,
+    "committed": false,
+    "correct": false,
+    "ms": null,
+    "frac": null
+   },
+   {
+    "clip": "Scissors_1_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 183.33333333333334,
+    "frac": 0.07142857142857142
+   },
+   {
+    "clip": "Scissors_9_mp4",
+    "y": 2,
+    "committed": true,
+    "correct": true,
+    "ms": 883.3333333333334,
+    "frac": 0.38405797101449274
+   }
+  ]
+ }
+}
